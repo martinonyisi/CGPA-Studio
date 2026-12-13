@@ -1,0 +1,19 @@
+{
+  "name": "CGPA Studio — Nigerian CGPA Calculator",
+  "short_name": "CGPA Studio",
+  "description": "Semester GPA, cumulative CGPA, class of degree, target planner and grade-needed checker for Nigerian students. 5.0 and 4.0 scales, works offline.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b3d2e",
+  "theme_color": "#0b3d2e",
+  "lang": "en-NG",
+  "categories": ["education", "utilities"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

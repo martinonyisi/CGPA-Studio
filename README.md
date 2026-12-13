@@ -1,118 +1,48 @@
 # CGPA Studio
 
-A beautiful, interactive CGPA calculator that allows students to track their academic performance across multiple semesters, combine previous GPA data, and export results as PNG images.
+A free CGPA calculator and target planner for Nigerian students — **v2.0.0**, the merged successor of the original CGPA-Studio and Nextgpa projects (Nextgpa was an empty stub; this repo is the canonical one).
 
-![CGPA Studio Screenshot](https://via.placeholder.com/800x450?text=CGPA+Studio+Preview)
+**Live:** https://cgpa.husli.online *(domain to be attached in Vercel — see Deploy below)*
 
-## ✨ Features
+## Features
 
-- **📚 Semester-Based Tracking** - Organize courses by semesters with customizable names
-- **📊 Percentage to GPA Conversion** - Automatic conversion using standard 5.0 scale (70-100 → 5.0, 60-69 → 4.0, etc.)
-- **🧮 Cumulative CGPA Calculation** - Combines all semesters with optional previous GPA data
-- **📸 Export as PNG** - Save your CGPA results as high-resolution images for sharing or records
-- **🎨 Modern UI/UX** - Glass-morphism design with smooth animations, hover effects, and micro-interactions
-- **📱 Fully Responsive** - Optimized for mobile, tablet, and desktop screens
-- **🔄 Real-time Updates** - CGPA recalculates as you enter data
-- **⚡ Quick Actions** - Add/remove courses and semesters with one click
+- **Semester-by-semester calculator** — courses, credit units, and results entered by grade letter (A–F) or score % (0–100); switching modes keeps your results in step.
+- **Nigerian 5.0 scale (NUC) by default, 4.0 scale option** — A=5/70+, B=4/60+, C=3/50+, D=2/45+, E=1/40+, F=0 (4.0 variant has no E).
+- **Semester GPA + cumulative CGPA**, live as you type, with optional previous-CGPA carry-in.
+- **Class of degree** (First Class 4.50+, 2:1 3.50+, 2:2 2.40+, Third 1.50+, Pass 1.00+) and distance to the next boundary.
+- **Target CGPA planner** — enter the CGPA you want and the semesters/units remaining; it tells you the average GPA you must hold, whether it is already secured or no longer reachable, and your highest/lowest possible CGPA.
+- **Grade-needed checker** — for one outstanding course, the minimum grade needed to hit a desired semester GPA.
+- **Export & share** — PNG result card (1080×1350, drawn locally — no CDN), Web Share with download fallback, CSV export, print view.
+- **Saved on your device** — entries persist in localStorage; clearly labelled sample data on first run.
+- **Installable PWA, works offline** — manifest, icons, service worker; install button hides after install and on iOS.
+- **Liquid Glass UI**, dark/light themes with AA contrast, responsive, SEO/OG/JSON-LD, Privacy & Terms pages.
+- **Honest maths** — rows with no units/result are ignored (not zeroed); bands are labelled as the widely used ones and students are told to confirm with their school.
 
-## 🎯 How It Works
+## Tech
 
-1. **Enter Course Data**: For each course, input:
-   - Course name
-   - Credit hours (supports 0.5 increments)
-   - Percentage score (0-100)
+Static site, no build step, no dependencies, no backend. `calc.js` is a pure calculation core shared by the page and the Node test suite; `app.js` is the UI.
 
-2. **Manage Semesters**: 
-   - Add new semesters using the "New sem" button
-   - Rename semesters by clicking on the title
-   - Add or remove courses within each semester
+```
+index.html  style.css  app.js  calc.js  sw.js  manifest.webmanifest
+privacy.html  terms.html  vercel.json  robots.txt  sitemap.xml
+icons/  assets/img/og-image.png  tests/calc.test.js
+```
 
-3. **Include Previous GPA** (Optional):
-   - Enter your previous cumulative GPA
-   - Enter total credits earned so far
-   - The calculator will combine with current semester data
+## Verify
 
-4. **View Results**:
-   - Cumulative CGPA (3 decimal places)
-   - Total credits counted
-   - Updates automatically or click "update CGPA"
+```bash
+node --check calc.js && node --check app.js && node --check sw.js
+node tests/calc.test.js   # 57 hand-worked maths checks
+```
 
-5. **Export**: Click "Save as PNG" to capture the entire calculator as an image
+## Deploy
 
-## 📈 GPA Conversion Scale
+Vercel (Git-linked): import this repo, framework preset **Other**, no build command, output = repo root. Attach the domain `cgpa.husli.online`. `vercel.json` provides clean URLs (`/privacy`, `/terms`) and headers.
 
-| Percentage Range | Grade Point |
-|------------------|-------------|
-| 70 - 100 | 5.0 (A) |
-| 60 - 69 | 4.0 (B) |
-| 50 - 59 | 3.0 (C) |
-| 45 - 49 | 2.0 (D) |
-| 40 - 44 | 1.0 (E) |
-| 0 - 39 | 0.0 (F) |
+## Privacy
 
-## 🚀 Getting Started
-
-### Option 1: Direct Usage
-1. Download the `index.html` file
-2. Open it in any modern web browser (Chrome, Firefox, Safari, Edge)
-3. Start adding your courses!
-
-### Option 2: Host Your Own
-Simply upload the HTML file to any web server or hosting service. No build process or dependencies required (except html2canvas loaded via CDN).
-
-## 🛠️ Technical Details
-
-- **Pure HTML/CSS/JavaScript** - No frameworks or build tools needed
-- **html2canvas** - Used for PNG export functionality (loaded via CDN)
-- **CSS Features**:
-  - Glass-morphism effects with backdrop-filter
-  - Flexbox for responsive layouts
-  - CSS animations and transitions
-  - Media queries for mobile optimization
-
-## 📱 Responsive Breakpoints
-
-- **Desktop**: Full layout with horizontal course rows
-- **Tablet**: Adjusted spacing and font sizes
-- **Mobile (<600px)**: Stacked course cards, compact buttons
-- **Small mobile (<380px)**: Further optimized touch targets
-
-## 🎨 UI/UX Highlights
-
-- **Floating Header Animation**: Subtle hover effect on main title
-- **Card Lift Effects**: Semester cards rise on hover
-- **Button Feedback**: Scale animations on click
-- **Smooth Transitions**: All interactive elements have gentle transitions
-- **Visual Hierarchy**: Clear separation between sections
-- **Color Coding**: Grade scale uses distinct colors for easy reference
-
-## 📋 Use Cases
-
-- **University Students**: Track semester-by-semester progress
-- **Academic Advisors**: Help students project future GPA scenarios
-- **Self-Study Learners**: Monitor performance across multiple courses
-- **Scholarship Applications**: Calculate and save proof of academic standing
-
-## 🔧 Customization Options
-
-You can easily modify:
-- **GPA Scale**: Edit the `percentageToGPA()` function in JavaScript
-- **Color Scheme**: Update CSS variables and gradients
-- **Default Data**: Change the `getDefaultSemesters()` function
-- **Export Quality**: Adjust the `scale` parameter in html2canvas options
-
-## 🌟 Why CGPA Studio?
-
-- **No Installation Required**: Works directly in browser
-- **Privacy-Focused**: All data stays on your device
-- **Visual Feedback**: See results update in real-time
-- **Portable Results**: Save as images for records or sharing
-- **Student-Friendly**: Intuitive interface designed for quick data entry
-
-## 📝 License
-
-Free to use for personal and educational purposes. Attribution appreciated but not required.
+Everything runs in the browser; course entries never leave the device. See `/privacy`.
 
 ---
 
-**Made with ❤️ for students everywhere**
+A Husli Online tool by Martin Onyisi.
