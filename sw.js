@@ -1,5 +1,5 @@
 /* CGPA Studio service worker: v2.0.1 */
-var CACHE = 'cgpa-studio-v2.0.1';
+var CACHE = 'cgpa-studio-v2.0.2';
 var ASSETS = [
   '/', '/index.html', '/style.css', '/app.js', '/calc.js',
   '/manifest.webmanifest', '/privacy', '/terms',

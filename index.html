@@ -30,6 +30,7 @@
   if(t!=='light'&&t!=='dark')t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
   document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
 </script>
+<script defer src="https://analytics.husli.online/tracker.js" data-site="cgpa"></script>
 </head>
 <body>
 <div class="bg" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span><span class="orb orb-c"></span></div>
@@ -170,7 +171,7 @@
 </main>
 
 <footer class="footer glass">
-  <p><strong>CGPA Studio</strong> <span id="versionStamp">v2.0.1</span> · A Husli Online tool by Martin Onyisi.</p>
+  <p><strong>CGPA Studio</strong> <span id="versionStamp">v2.0.2</span> · A Husli Online tool by Martin Onyisi.</p>
   <p>Your courses never leave this device — no account, no tracking of your results.</p>
   <nav aria-label="Footer">
     <a href="/privacy">Privacy</a>
