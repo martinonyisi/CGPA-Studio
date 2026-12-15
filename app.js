@@ -1,4 +1,4 @@
-/* CGPA Studio v2.0.0 — UI. Maths lives in calc.js (window.CgpaCalc). */
+/* CGPA Studio v2.0.3: UI. Maths lives in calc.js (window.CgpaCalc). */
 (function () {
   'use strict';
   var C = window.CgpaCalc;
@@ -15,16 +15,16 @@
       scale: '5.0', mode: 'grade', sample: true,
       prev: { cgpa: '', units: '' },
       semesters: [
-        { id: uid(), name: '100 Level — First Semester (sample)', courses: [
-          { id: uid(), name: 'MTH 101 — General Mathematics I', units: 3, grade: 'A', score: 78 },
-          { id: uid(), name: 'PHY 101 — General Physics I', units: 2, grade: 'B', score: 64 },
-          { id: uid(), name: 'GST 101 — Use of English I', units: 2, grade: 'C', score: 55 },
-          { id: uid(), name: 'CHM 101 — General Chemistry I', units: 3, grade: 'A', score: 81 }
+        { id: uid(), name: '100 Level: First Semester (sample)', courses: [
+          { id: uid(), name: 'MTH 101: General Mathematics I', units: 3, grade: 'A', score: 78 },
+          { id: uid(), name: 'PHY 101: General Physics I', units: 2, grade: 'B', score: 64 },
+          { id: uid(), name: 'GST 101: Use of English I', units: 2, grade: 'C', score: 55 },
+          { id: uid(), name: 'CHM 101: General Chemistry I', units: 3, grade: 'A', score: 81 }
         ]},
-        { id: uid(), name: '100 Level — Second Semester (sample)', courses: [
-          { id: uid(), name: 'MTH 102 — General Mathematics II', units: 3, grade: 'B', score: 66 },
-          { id: uid(), name: 'CSC 102 — Introduction to Computing', units: 3, grade: 'B', score: 62 },
-          { id: uid(), name: 'GST 102 — Nigerian Peoples & Culture', units: 2, grade: 'A', score: 84 }
+        { id: uid(), name: '100 Level: Second Semester (sample)', courses: [
+          { id: uid(), name: 'MTH 102: General Mathematics II', units: 3, grade: 'B', score: 66 },
+          { id: uid(), name: 'CSC 102: Introduction to Computing', units: 3, grade: 'B', score: 62 },
+          { id: uid(), name: 'GST 102: Nigerian Peoples & Culture', units: 2, grade: 'A', score: 84 }
         ]}
       ]
     };
@@ -81,7 +81,7 @@
       return '<div class="semester" data-sem="' + si + '">' +
         '<div class="semester-head">' +
           '<input type="text" value="' + esc(sem.name) + '" data-field="sem-name" aria-label="Semester name">' +
-          '<span class="semester-gpa" id="semGpa' + si + '">GPA —</span>' +
+          '<span class="semester-gpa" id="semGpa' + si + '">GPA -</span>' +
           '<button type="button" class="btn btn-ghost btn-small danger" data-action="remove-semester">Remove</button>' +
         '</div>' +
         '<div class="course-row" aria-hidden="true"><span class="row-head">Course</span>' +
@@ -111,7 +111,7 @@
       return '<tr><td>' + cl.min.toFixed(2) + '–' + top + '</td><td>' + esc(cl.name) + '</td></tr>';
     }).join('');
     $('scaleGuide').innerHTML =
-      '<h3>' + state.scale + ' scale — score to grade point</h3>' +
+      '<h3>' + state.scale + ' scale: score to grade point</h3>' +
       '<table><thead><tr><th>Score %</th><th>Grade</th><th>Grade point</th></tr></thead><tbody>' + gradeRows + '</tbody></table>' +
       '<h3>Class of degree</h3>' +
       '<table><thead><tr><th>CGPA range</th><th>Class</th></tr></thead><tbody>' + classRows + '</tbody></table>';
@@ -134,7 +134,7 @@
     var next = t.cgpa !== null ? C.nextClassTarget(t.cgpa, state.scale) : null;
     $('cgpaNext').textContent = t.cgpa === null ? '' :
       (next ? 'Next boundary: ' + next.name + ' at ' + next.min.toFixed(2) +
-              ' (' + (next.min - t.cgpa).toFixed(2) + ' away) — see the target planner below.'
+              ' (' + (next.min - t.cgpa).toFixed(2) + ' away): see the target planner below.'
             : 'You are in the top class band. Keep it there.');
     $('statUnits').textContent = trimNum(t.units);
     $('statSemesters').textContent = state.semesters.length;
@@ -207,7 +207,7 @@
     var head = 'So far in ' + esc(sem.name || 'this semester') + ': <strong>' + C.fmt(st.gpa, 2) +
       '</strong> over ' + trimNum(st.units) + ' units. ';
     if (gn.status === 'secured') {
-      box.innerHTML = head + '<span class="good">Already secured</span> — you will reach ' +
+      box.innerHTML = head + '<span class="good">Already secured</span>: you will reach ' +
         desired.toFixed(2) + ' whatever grade the remaining ' + trimNum(units) + ' unit(s) get.';
     } else if (gn.status === 'impossible') {
       var best = (st.weighted + units * C.SCALES[state.scale].max) / (st.units + units);
@@ -261,7 +261,7 @@
       if (!state.semesters[si].courses.length) state.semesters[si].courses.push(blankCourse());
     }
     if (action === 'remove-semester') {
-      if (state.semesters.length <= 1) { toast('Keep at least one semester — use Clear all to start over.'); return; }
+      if (state.semesters.length <= 1) { toast('Keep at least one semester: use Clear all to start over.'); return; }
       state.semesters.splice(si, 1);
     }
     state.sample = false;
@@ -312,7 +312,7 @@
     if (!confirm('Replace your current entries with the sample data?')) return;
     state = sampleState();
     syncControls(); save(); renderSemesters(); renderScaleGuide(); updateSummary();
-    toast('Sample data loaded — it is labelled as sample.');
+    toast('Sample data loaded: it is labelled as sample.');
   });
   function clearAll() {
     state = freshState();
@@ -418,7 +418,7 @@
       var file = new File([blob], 'cgpa-studio-result.png', { type: 'image/png' });
       var t = totals();
       var text = 'My CGPA is ' + C.fmt(t.cgpa, 2) + ' (' +
-        (C.classOfDegree(t.cgpa, state.scale) || '') + ') — calculated with CGPA Studio.';
+        (C.classOfDegree(t.cgpa, state.scale) || '') + '): calculated with CGPA Studio.';
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         navigator.share({ files: [file], title: 'My CGPA', text: text }).catch(function () {});
       } else if (navigator.share) {
@@ -426,17 +426,12 @@
         download(blob, 'cgpa-studio-result.png');
       } else {
         download(blob, 'cgpa-studio-result.png');
-        toast('Sharing is not available here — PNG saved instead.');
+        toast('Sharing is not available here: PNG saved instead.');
       }
     });
   });
 
   /* ---------- theme + PWA ---------- */
-  $('themeBtn').addEventListener('click', function () {
-    var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem('cgpa-studio-theme', next); } catch (e) {}
-  });
 
   var deferredInstall = null;
   var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);

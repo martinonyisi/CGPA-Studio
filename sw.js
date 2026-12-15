@@ -1,8 +1,8 @@
-/* CGPA Studio service worker: v2.0.1 */
-var CACHE = 'cgpa-studio-v2.0.2';
+/* CGPA Studio service worker: v2.0.3 */
+var CACHE = 'cgpa-studio-v2.0.3';
 var ASSETS = [
   '/', '/index.html', '/style.css', '/app.js', '/calc.js',
-  '/manifest.webmanifest', '/privacy', '/terms',
+  '/manifest.webmanifest', '/site.js', '/privacy', '/terms',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/maskable-512.png',
   '/icons/apple-touch-icon.png', '/icons/favicon-32.png'
 ];

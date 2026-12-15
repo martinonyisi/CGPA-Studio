@@ -1,4 +1,4 @@
-/* CGPA Studio v2.0.0 — Liquid Glass, AA contrast in both themes */
+/* CGPA Studio v2.0.3: Liquid Glass, AA contrast in both themes */
 :root{
   --radius:22px; --radius-s:14px;
   --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -146,3 +146,49 @@ html[data-theme="light"] .footer a{color:#0a5c42}
 .malt-float:focus-visible{outline:3px solid #b96f00;outline-offset:3px}
 @media (max-width:640px){.malt-float{right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));padding:9px 14px;font-size:13px;gap:6px}}
 @media (prefers-reduced-motion:reduce){.malt-float{transition:none}.malt-float:hover{transform:none}}
+
+/* v2.0.3: splash screen, mobile overlay nav, 44px targets, entrance animation */
+.splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  background:linear-gradient(150deg,#0b3d2e,#0e5c40 55%,#0a2e4a);color:#fff;text-align:center;
+  animation:splash-failsafe .45s ease 2.6s forwards}
+.splash img{border-radius:20px;animation:splash-pop .55s cubic-bezier(.2,.9,.3,1.2) both}
+.splash p{margin:0;font-size:1.7rem;letter-spacing:-.01em;animation:splash-rise .55s ease .08s both}
+.splash-bar{width:150px;height:5px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden}
+.splash-bar span{display:block;height:100%;width:45%;border-radius:99px;background:#ffd166;animation:splash-slide 1s ease-in-out infinite alternate}
+.splash-done{opacity:0;visibility:hidden;transition:opacity .4s ease,visibility .4s}
+@keyframes splash-pop{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+@keyframes splash-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes splash-slide{from{transform:translateX(-60%)}to{transform:translateX(190%)}}
+@keyframes splash-failsafe{to{opacity:0;visibility:hidden}}
+.nav-btn{display:none}
+.nav-backdrop{position:fixed;inset:0;z-index:29;background:rgba(4,20,14,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+body.nav-locked{overflow:hidden}
+.icon-btn{width:44px;height:44px;min-width:44px}
+.btn{min-height:44px}
+.btn-small{min-height:44px}
+.quick-targets .btn{min-height:44px}
+.footer nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+.brand{min-height:44px}
+main>section,main>article{animation:splash-rise .5s ease both}
+@media (max-width:720px){
+  .nav{gap:8px;padding:8px 12px}
+  .nav-btn{display:inline-flex;align-items:center;justify-content:center}
+  .nav-actions{margin-left:auto}
+  #installBtn{display:none}
+  .nav-links{display:flex;position:fixed;top:0;right:0;z-index:30;height:100dvh;width:min(300px,84vw);
+    flex-direction:column;align-items:stretch;gap:6px;margin:0;padding:84px 20px 24px;
+    background:var(--glass-strong);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);
+    border-left:1px solid var(--border);box-shadow:var(--shadow);
+    transform:translateX(105%);transition:transform .28s ease;visibility:hidden}
+  .nav-links.nav-open{transform:none;visibility:visible}
+  .nav-links a{display:flex;align-items:center;min-height:48px;padding:10px 14px;border-radius:14px;color:var(--text);font-size:1.02rem}
+  .nav-links a:hover,.nav-links a:focus-visible{background:var(--accent-soft)}
+  .remove-btn{width:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  .splash img,.splash p,.splash-bar span,main>section,main>article{animation:none}
+  .splash{animation:splash-failsafe .01s linear 1.2s forwards}
+  .nav-links{transition:none}
+  .btn:hover{transform:none}
+}
+@media print{.splash,.nav-backdrop,.nav-btn,.malt-float{display:none!important}}

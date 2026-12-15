@@ -1,4 +1,4 @@
-/* CGPA Studio — pure calculation core. No DOM. Works in browser + Node (tests). */
+/* CGPA Studio: pure calculation core. No DOM. Works in browser + Node (tests). */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.CgpaCalc = factory();
@@ -6,7 +6,7 @@
   'use strict';
 
   /* Nigerian NUC 5.0 scale (default) and a common 4.0 variant.
-     Bands are the widely used ones; schools vary — the UI says so. */
+     Bands are the widely used ones; schools vary: the UI says so. */
   var SCALES = {
     '5.0': {
       max: 5,
@@ -171,7 +171,7 @@
   }
 
   function fmt(n, dp) {
-    if (n === null || n === undefined || !isFinite(n)) return '—';
+    if (n === null || n === undefined || !isFinite(n)) return '-';
     return Number(n).toFixed(dp === undefined ? 2 : dp);
   }
 
